@@ -148,7 +148,12 @@ function Navbar() {
                   ? "active"
                   : ""
               }
-              onClick={handleNavClick}
+              onClick={() => {
+                if (sectionId === "projects") {
+                  setActiveSection("projects");
+                }
+                handleNavClick();
+              }}
             >
               {item.label}
             </a>
@@ -207,7 +212,12 @@ function Navbar() {
                   ? "active"
                   : ""
               }
-              onClick={handleNavClick}
+              onClick={() => {
+                if (sectionId === "projects") {
+                  setActiveSection("projects");
+                }
+                handleNavClick();
+              }}
             >
               <span className="mobile-menu-number">
                 0{index + 1}
