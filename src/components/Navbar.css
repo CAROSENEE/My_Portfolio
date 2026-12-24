@@ -223,7 +223,6 @@
   transition:
     color 0.25s ease,
     transform 0.25s ease,
-    font-size 0.25s ease,
     text-shadow 0.25s ease;
 }
 
@@ -246,10 +245,11 @@
 .navbar-links a.active {
   color: #59ffb4;
 
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 800;
 
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.15);
+  transform-origin: center;
 
   text-shadow:
     0 0 8px rgba(89, 255, 180, 0.45),

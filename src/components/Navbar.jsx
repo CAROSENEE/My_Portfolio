@@ -50,6 +50,20 @@ function Navbar() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        const projectsSection = document.getElementById("projects");
+        const projectsBounds = projectsSection?.getBoundingClientRect();
+        const activeLine = window.innerHeight * 0.35;
+
+        if (
+          window.location.hash === "#projects" &&
+          projectsBounds &&
+          projectsBounds.top <= activeLine &&
+          projectsBounds.bottom > activeLine
+        ) {
+          setActiveSection("projects");
+          return;
+        }
+
         const visibleSections = entries
           .filter((entry) => entry.isIntersecting)
           .sort(
