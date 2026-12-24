@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Projects.css";
 
 const projects = [
@@ -241,6 +242,9 @@ const projects = [
 ];
 
 function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const visibleProjects = showAll ? projects : projects.slice(0, 7);
+
   return (
     <section className="projects-section" id="projects">
       <div className="projects-container">
@@ -272,7 +276,7 @@ function Projects() {
         </div>
 
         <div className="projects-grid">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article
               className={`project-card ${project.featured ? "project-featured" : ""}`}
               key={project.id}
@@ -312,7 +316,16 @@ function Projects() {
         <div className="projects-note">
           <span className="note-mark">+</span>
           <p>
-            All {projects.length} projects are listed above in repository order.
+            Showing {visibleProjects.length} of {projects.length} projects.
+            <br />
+            <button
+              type="button"
+              onClick={() => setShowAll((current) => !current)}
+              aria-expanded={showAll}
+              style={{ background: "none", border: 0, padding: 0, color: "inherit", font: "inherit", cursor: "pointer", textDecoration: "underline" }}
+            >
+              {showAll ? "Show fewer projects" : "Expand to show all projects"}
+            </button>
           </p>
         </div>
       </div>
