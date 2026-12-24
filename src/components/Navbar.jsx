@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "../assets/carosine-emblem.png";
 import CircuitAnimation from "./CircuitAnimation";
 import "./Navbar.css";
@@ -16,6 +16,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [activeSection, setActiveSection] = useState("home");
+  const projectNavigationPending = useRef(false);
 
   /* ========================================
      TOP / SCROLL DETECTION
@@ -48,8 +49,43 @@ function Navbar() {
 
     if (!sections.length) return;
 
+    let scrollIdleTimer;
+
+    const updateSectionAfterProjectNavigation = () => {
+      projectNavigationPending.current = false;
+      const activationLine = window.innerHeight * 0.35;
+      let currentSection = sections[0];
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          currentSection = section;
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection(currentSection.id);
+    };
+
+    const handleProjectScroll = () => {
+      if (!projectNavigationPending.current) return;
+
+      window.clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = window.setTimeout(
+        updateSectionAfterProjectNavigation,
+        180
+      );
+    };
+
+    window.addEventListener("scroll", handleProjectScroll, { passive: true });
+
     const observer = new IntersectionObserver(
       (entries) => {
+        if (projectNavigationPending.current) {
+          setActiveSection("projects");
+          return;
+        }
+
         const projectsSection = document.getElementById("projects");
         const projectsBounds = projectsSection?.getBoundingClientRect();
         const activeLine = window.innerHeight * 0.35;
@@ -93,6 +129,8 @@ function Navbar() {
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", handleProjectScroll);
+      window.clearTimeout(scrollIdleTimer);
     };
   }, []);
 
@@ -164,7 +202,10 @@ function Navbar() {
               }
               onClick={() => {
                 if (sectionId === "projects") {
+                  projectNavigationPending.current = true;
                   setActiveSection("projects");
+                } else {
+                  projectNavigationPending.current = false;
                 }
                 handleNavClick();
               }}
@@ -228,7 +269,10 @@ function Navbar() {
               }
               onClick={() => {
                 if (sectionId === "projects") {
+                  projectNavigationPending.current = true;
                   setActiveSection("projects");
+                } else {
+                  projectNavigationPending.current = false;
                 }
                 handleNavClick();
               }}
